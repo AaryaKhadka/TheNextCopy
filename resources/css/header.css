@@ -1,0 +1,149 @@
+:root {
+    --ivory: #faf8f2;
+    --charcoal: #202b25;
+    --forest: #1f513d;
+    --sage: #dce8dc;
+}
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+/* Header layout */
+.site-header {
+    background: var(--ivory);
+    border-bottom: 1px solid var(--sage);
+}
+
+.book-nav {
+    box-sizing: border-box;
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: clamp(16px, 2vw, 28px);
+    padding: 0 24px;
+}
+
+.nav-logo img {
+    display: block;
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+}
+
+/* Search field and icon share one border. */
+.nav-search {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 2px 4px 2px 16px;
+    border: 1px solid var(--sage);
+    border-radius: 999px;
+    background: white;
+}
+
+.nav-search:focus-within {
+    border-color: var(--forest);
+    outline: 2px solid var(--forest);
+    outline-offset: 2px;
+}
+
+.nav-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--charcoal);
+    font: inherit;
+}
+
+.nav-search button {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--forest);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.nav-search button:hover,
+.nav-search button:focus-visible {
+    background: var(--sage);
+}
+
+/* Navigation links */
+.nav-help,
+.nav-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-help {
+    color: var(--charcoal);
+}
+
+.nav-help:hover {
+    text-decoration: underline;
+}
+
+.nav-login {
+    padding: 0 16px;
+    border-radius: 8px;
+    background: var(--forest);
+    color: white;
+}
+
+.nav-login:hover {
+    background: var(--charcoal);
+}
+
+.book-nav a:focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 3px;
+}
+
+/* On mobile, search takes the second row. */
+@media (max-width: 720px) {
+    .book-nav {
+        grid-template-columns: auto 1fr auto;
+        gap: 8px;
+        padding: 4px 12px 12px;
+        font-size: 14px;
+    }
+
+    .nav-logo img {
+        width: 64px;
+        height: 64px;
+    }
+
+    .nav-help {
+        justify-self: end;
+    }
+
+    .nav-login {
+        padding: 0 10px;
+    }
+
+    .nav-search {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
