@@ -1,7 +1,6 @@
 <x-layout>
+    {{-- Homepage hero --}}
     <section class="home-slider" aria-label="BookSwap Society highlights">
-
-        {{-- Background images, in slide order --}}
         <div class="home-slider__photos" aria-hidden="true">
             <img
                 class="home-slider__photo is-active"
@@ -16,22 +15,26 @@
         </div>
 
         <div class="home-slider__captions">
-            {{-- Slide 1: Browse books --}}
             <div class="home-slide is-active" id="browse-slide">
                 <h1>Your next favorite book is on someone’s shelf.</h1>
 
-                <p>Explore secondhand reads, from well-loved novels to books for your next hobby.</p>
+                <p>
+                    Explore secondhand reads, from well-loved novels to
+                    books for your next hobby.
+                </p>
 
                 <a class="home-slide__button" href="{{ url('/books') }}">
                     Browse books
                 </a>
             </div>
 
-            {{-- Slide 2: List a book --}}
             <div class="home-slide" id="sell-slide" inert>
                 <h1>Finished a book?<br>Pass it on.</h1>
 
-                <p>Snap a cover photo, set your price, and give another reader a chance to enjoy it.</p>
+                <p>
+                    Snap a cover photo, set your price, and give another
+                    reader a chance to enjoy it.
+                </p>
 
                 <a class="home-slide__button" href="{{ url('/books/create') }}">
                     List a book
@@ -58,34 +61,106 @@
         </div>
     </section>
 
-    <script type="module">
-        const slider = document.querySelector('.home-slider');
-        const slides = slider.querySelectorAll('.home-slide');
-        const photos = slider.querySelectorAll('.home-slider__photo');
-        const dots = slider.querySelectorAll('.slider-dot');
-        let timer;
+    {{-- Sample data for the landing page --}}
+    @php
+        $recentBooks = [
+            ['Database System Concepts', 'Abraham Silberschatz', 750],
+            ['Computer Networking', 'James Kurose', 650],
+            ['Operating System Concepts', 'Abraham Silberschatz', 800],
+            ['Clean Code', 'Robert C. Martin', 550],
+            ['Introduction to Algorithms', 'Thomas H. Cormen', 950],
+            ['The Psychology of Money', 'Morgan Housel', 400],
+            ['Atomic Habits', 'James Clear', 450],
+            ['The Design of Everyday Things', 'Don Norman', 500],
+            ['Computer Networks', 'Andrew S. Tanenbaum', 700],
+            ['The Pragmatic Programmer', 'Andrew Hunt', 600],
+            ['Deep Work', 'Cal Newport', 420],
+            ['Digital Design', 'M. Morris Mano', 650],
+            ['The Alchemist', 'Paulo Coelho', 300],
+            ['A Brief History of Time', 'Stephen Hawking', 480],
+            ['The Lean Startup', 'Eric Ries', 520],
+        ];
 
-        function showSlide(index) {
-            clearTimeout(timer);
+        $coverThemes = ['forest', 'clay', 'blue', 'plum', 'olive'];
 
-            slides.forEach((slide, i) => {
-                const isActive = i === index;
+        $bookCategories = [
+            'Computer Science', 'Engineering', 'Mathematics', 'Physics', 'Chemistry', 'Biology',
+            'Business', 'Management', 'Accounting', 'Economics', 'Law', 'Medicine',
+            'Psychology', 'Education', 'History', 'Literature', 'Fiction', 'Self-Help',
+        ];
+    @endphp
 
-                slide.classList.toggle('is-active', isActive);
-                slide.inert = !isActive;
-                photos[i].classList.toggle('is-active', isActive);
-                dots[i].setAttribute('aria-pressed', String(isActive));
-            });
+    {{-- Recently Listed --}}
+    <section class="recent-books" aria-labelledby="recent-books-heading">
+        <h2 id="recent-books-heading">Recently Listed</h2>
 
-            timer = setTimeout(() => {
-                showSlide((index + 1) % slides.length);
-            }, 2500);
-        }
+        <div class="recent-books__carousel">
+            <button
+                type="button"
+                class="recent-books__arrow"
+                data-books-prev
+                aria-label="Previous three books"
+                aria-controls="recent-book-list"
+                disabled
+            >
+                <span aria-hidden="true">&#8249;</span>
+            </button>
 
-        dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => showSlide(index));
-        });
+            <ul id="recent-book-list" class="recent-books__list">
+                @foreach ($recentBooks as [$title, $author, $price])
+                    <li class="recent-books__card">
+                        <div
+                            class="recent-books__cover"
+                            data-theme="{{ $coverThemes[$loop->index % count($coverThemes)] }}"
+                            aria-hidden="true"
+                        >
+                            {{ $title }}
+                        </div>
 
-        showSlide(0);
-    </script>
+                        <div class="recent-books__info">
+                            <h3>{{ $title }}</h3>
+                            <p>{{ $author }}</p>
+                            <strong>Rs. {{ number_format($price) }}</strong>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+
+            <button
+                type="button"
+                class="recent-books__arrow"
+                data-books-next
+                aria-label="Next three books"
+                aria-controls="recent-book-list"
+            >
+                <span aria-hidden="true">&#8250;</span>
+            </button>
+        </div>
+
+        <span class="recent-books__status" role="status"></span>
+    </section>
+
+    {{-- Browse by Categories --}}
+    <section class="book-categories" aria-labelledby="categories-heading">
+        <h2 id="categories-heading">Browse by Categories</h2>
+
+        <ul class="book-categories__grid">
+            @foreach ($bookCategories as $category)
+                <li>
+                    <a
+                        class="book-categories__link"
+                        href="{{ url('/books') . '?' . http_build_query(['category' => $category]) }}"
+                    >
+                        {{ $category }}
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+
+        <div class="book-categories__footer">
+            <a class="book-categories__all" href="{{ url('/categories') }}">
+                List all categories <span aria-hidden="true">&rarr;</span>
+            </a>
+        </div>
+    </section>
 </x-layout>
