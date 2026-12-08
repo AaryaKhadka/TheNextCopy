@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>BookSwap Society</title>
+    <title>The Next Page</title>
 
     <link
         rel="stylesheet"

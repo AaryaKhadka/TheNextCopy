@@ -1,6 +1,6 @@
 <x-layout>
     {{-- Homepage hero --}}
-    <section class="home-slider" aria-label="BookSwap Society highlights">
+    <section class="home-slider" aria-label="The Next Page highlights">
         <div class="home-slider__photos" aria-hidden="true">
             <img
                 class="home-slider__photo is-active"

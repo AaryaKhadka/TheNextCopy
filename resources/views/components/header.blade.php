@@ -3,7 +3,7 @@
         <a class="nav-logo" href="{{ url('/') }}">
             <img
                 src="{{ asset('images/logo.png') }}"
-                alt="BookSwap Society home"
+                alt="The Next Page home"
                 width="96"
                 height="96"
             >
@@ -25,8 +25,15 @@
             How it works
         </a>
 
-        <a class="nav-login" href="{{ url('/login') }}">
+        @auth
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="nav-login" type="submit">Log out</button>
+            </form>
+        @else
+            <a class="nav-login" href="{{ route('login') }}">
             Log in / Register
-        </a>
+            </a>
+        @endauth
     </nav>
 </header>

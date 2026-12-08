@@ -1,0 +1,78 @@
+.account-page {
+    display: grid;
+    place-items: center;
+    padding: clamp(2rem, 6vw, 5rem) 1rem;
+    background: #faf8f2;
+    color: #202b25;
+    font-family: "DM Sans", sans-serif;
+}
+
+.account-card {
+    box-sizing: border-box;
+    width: min(100%, 28rem);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: #fffefa;
+    border: 1px solid #dce8dc;
+    border-top: 4px solid #1f513d;
+    border-radius: 12px;
+}
+
+.account-card h1 {
+    margin: 0;
+    font: 500 clamp(2rem, 5vw, 2.6rem)/1.15 Georgia, serif;
+}
+
+.account-card form {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 1.5rem;
+}
+
+.account-card label {
+    margin-top: 0.6rem;
+    font-weight: 600;
+}
+
+.account-card input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #87968b;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.account-card :focus-visible {
+    outline: 3px solid #417255;
+    outline-offset: 2px;
+}
+
+.account-card small {
+    color: #972f20;
+}
+
+#password-help {
+    font-size: 0.85rem;
+}
+
+.account-card button {
+    margin-top: 1rem;
+    padding: 0.85rem;
+    border: 0;
+    border-radius: 6px;
+    background: #1f513d;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.account-switch {
+    margin: 1.5rem 0 0;
+    text-align: center;
+}
+
+.account-switch a {
+    color: #1f513d;
+    font-weight: 600;
+}
