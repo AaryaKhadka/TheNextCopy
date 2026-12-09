@@ -82,5 +82,69 @@ if (shelf) {
 
     smallScreen.addEventListener('change', updateCarousel);
     updateCarousel();
+}
 
+// Login and registration popup
+const accountDialog = document.querySelector('#account-dialog');
+
+if (accountDialog) {
+    const panels = accountDialog.querySelectorAll('[data-account-panel]');
+    const closeButton = accountDialog.querySelector('.account-close');
+
+    function openAccountForm(mode) {
+        if (mode !== 'login' && mode !== 'register') return;
+
+        panels.forEach(panel => {
+            panel.hidden = panel.dataset.accountPanel !== mode;
+        });
+
+        accountDialog.setAttribute('aria-labelledby', `${mode}-heading`);
+
+        if (!accountDialog.open) {
+            accountDialog.showModal();
+        }
+
+        const activePanel = accountDialog.querySelector(
+            `[data-account-panel="${mode}"]`
+        );
+
+        const card = activePanel.querySelector('.account-card');
+        const firstField = card.querySelector('input:not([type="hidden"])');
+
+        card.scrollTop = 0;
+        firstField.focus({ preventScroll: true });
+    }
+
+    document.querySelectorAll('[data-account-open]').forEach(link => {
+        link.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+                return;
+            }
+
+            event.preventDefault();
+            openAccountForm(link.dataset.accountOpen);
+        });
+    });
+
+    closeButton.addEventListener('click', () => {
+        accountDialog.close();
+    });
+
+    accountDialog.addEventListener('click', event => {
+        if (event.target !== accountDialog) return;
+
+        const bounds = accountDialog.getBoundingClientRect();
+        const clickedBackdrop =
+            event.clientX < bounds.left ||
+            event.clientX > bounds.right ||
+            event.clientY < bounds.top ||
+            event.clientY > bounds.bottom;
+
+        if (clickedBackdrop) {
+            accountDialog.close();
+        }
+    });
+
+    // Reopen the submitted form after Laravel returns a validation error.
+    openAccountForm(accountDialog.dataset.reopen);
 }

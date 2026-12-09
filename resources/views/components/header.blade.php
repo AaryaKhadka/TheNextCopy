@@ -31,8 +31,13 @@
                 <button class="nav-login" type="submit">Log out</button>
             </form>
         @else
-            <a class="nav-login" href="{{ route('login') }}">
-            Log in / Register
+            <a
+                class="nav-login"
+                href="{{ route('login') }}"
+                data-account-open="login"
+                aria-haspopup="dialog"
+            >
+                Log in / Register
             </a>
         @endauth
     </nav>
