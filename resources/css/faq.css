@@ -1,0 +1,122 @@
+:root {
+    --ivory: #faf8f2;
+    --charcoal: #202b25;
+    --forest: #1f513d;
+    --sage: #dce8dc;
+}
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+/* Hero */
+.faq-hero {
+    box-sizing: border-box;
+    padding: clamp(40px, 7vw, 80px) 24px;
+    text-align: center;
+    background: var(--sage);
+}
+
+.faq-hero h1 {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+    color: var(--forest);
+}
+
+.faq-hero p {
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Question list */
+.faq-list {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(32px, 5vw, 56px) 24px clamp(48px, 7vw, 80px);
+}
+
+.faq-group-title {
+    margin: 32px 0 16px;
+    font-size: 1.25rem;
+    color: var(--forest);
+}
+
+.faq-group-title:first-child {
+    margin-top: 0;
+}
+
+.faq-item {
+    margin-bottom: 12px;
+    padding: 4px 20px;
+    border: 1px solid var(--sage);
+    border-radius: 12px;
+    background: white;
+}
+
+.faq-item[open] {
+    border-color: var(--forest);
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 44px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Plus / minus indicator */
+.faq-item summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--forest);
+}
+
+.faq-item[open] summary::after {
+    content: "\2212";
+}
+
+.faq-item summary:focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 2px;
+}
+
+.faq-item p {
+    margin: 0 0 16px;
+    line-height: 1.6;
+}
+
+.faq-item a {
+    color: var(--forest);
+    font-weight: 500;
+}
+
+/* On mobile, tighten spacing. */
+@media (max-width: 720px) {
+    .faq-hero,
+    .faq-list {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .faq-item {
+        padding: 2px 14px;
+    }
+}
