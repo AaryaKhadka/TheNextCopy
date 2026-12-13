@@ -7,7 +7,13 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::middleware('guest')->group(function () {
+Route::view('/privacy-policy', 'privacy-policy')
+    ->name('privacy-policy');
+
+Route::view('/categories', 'categories')
+    ->name('categories');
+
+    Route::middleware('guest')->group(function () {
     Route::view('/login', 'auth.account', ['registering' => false])
         ->name('login');
 

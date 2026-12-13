@@ -1,0 +1,140 @@
+
+/* Privacy Policy Page */
+
+.privacy-page {
+    background: #f8f9fa;
+    min-height: 100vh;
+    padding: 80px 20px;
+    color: #252525;
+}
+
+.privacy-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Heading */
+
+.privacy-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.privacy-label {
+    display: inline-block;
+    color: #b47b45;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.privacy-heading h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin: 0 0 15px;
+    color: #252525;
+}
+
+.last-updated {
+    color: #888;
+    font-size: 14px;
+}
+
+.privacy-intro {
+    max-width: 650px;
+    margin: 20px auto 0;
+    color: #666;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Main Content */
+
+.privacy-content {
+    background: #ffffff;
+    padding: 50px;
+    border-radius: 12px;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.04);
+}
+
+.policy-section {
+    margin-bottom: 35px;
+}
+
+.policy-section h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #292929;
+    margin-bottom: 15px;
+}
+
+.policy-section p {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.9;
+    margin-bottom: 12px;
+}
+
+.policy-section ul {
+    padding-left: 25px;
+    margin: 15px 0;
+}
+
+.policy-section li {
+    font-size: 15px;
+    color: #666;
+    line-height: 2;
+    padding-left: 5px;
+}
+
+/* Contact Link */
+
+.privacy-email {
+    display: inline-block;
+    margin-top: 10px;
+    color: #b47b45;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.privacy-email:hover {
+    text-decoration: underline;
+}
+
+/* Bottom Footer */
+
+.privacy-footer {
+    border-top: 1px solid #eeeeee;
+    padding-top: 25px;
+    margin-top: 20px;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .privacy-page {
+        padding: 50px 15px;
+    }
+
+    .privacy-heading h1 {
+        font-size: 32px;
+    }
+
+    .privacy-content {
+        padding: 25px 20px;
+    }
+
+    .policy-section h2 {
+        font-size: 17px;
+    }
+
+    .policy-section p,
+    .policy-section li {
+        font-size: 14px;
+    }
+}
